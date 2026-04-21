@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom"
 import { routes } from "../../routes/router"
+import type { AppRoute } from "../../routes/router"
 
 const Gnb =() => {
 
-    const allChildren = routes[0].children.flatMap((route) =>
+    const allChildren = (routes[0].children ?? []).flatMap((route: AppRoute) =>
         route.handle ? [route] : (route.children ?? [])
     );
-    const menuItems = allChildren.filter((route) => route.handle && route.handle.title);
+    const menuItems = allChildren.filter((route: AppRoute) => route.handle?.title);
 
     return (
         <ul className="gnb">
@@ -20,10 +21,10 @@ const Gnb =() => {
                     return(
                         <li key={menu.path}>
                             <Link to={mainLink}>
-                                <span>{menu.handle.title}</span>
-                            </Link>    
+                                <span>{menu.handle!.title}</span>
+                            </Link>
                         </li>
-                    )     
+                    )
                 })
             }
         </ul>

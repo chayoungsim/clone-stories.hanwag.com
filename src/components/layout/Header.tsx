@@ -5,8 +5,8 @@ import Logo from '../../assets/HANWAG_Logo_small_Box_rgb.png'
 import { HeaderLanguageSelector } from './HeaderLanguageSelector'
 import Gnb from './Gnb'
 import HeaderSearch from './HeaderSearch'
-import { useHeaderScroll } from '../../hooks/useHeaderScroll.js'
-import { useHambergerToggle } from "../../hooks/useHamburgerToggle.js"
+import { useHeaderScroll } from '../../hooks/useHeaderScroll'
+import { useHambergerToggle } from "../../hooks/useHamburgerToggle"
 
 
 const Header = () => {

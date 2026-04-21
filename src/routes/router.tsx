@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, type RouteObject } from "react-router-dom";
 
 import App from '../App'
 import Main from '../pages/main/Main'
@@ -9,7 +9,19 @@ import InsideHanwag from "../pages/inside-hanwag/InsideHanwag";
 import ProductStories from "../pages/product-stories/ProductStories";
 import SubLayout from "../components/layout/subContents";
 
-export const routes =[
+export type RouteHandle = {
+    title: string;
+};
+
+export type AppRoute = {
+    path?: string;
+    element?: React.ReactElement;
+    handle?: RouteHandle;
+    index?: boolean;
+    children?: AppRoute[];
+};
+
+export const routes: AppRoute[] = [
     {
         path: "/",
         element: <App />,
@@ -52,5 +64,5 @@ export const routes =[
     }
 ]
 
-const router = createBrowserRouter(routes);
+const router = createBrowserRouter(routes as RouteObject[]);
 export default router;

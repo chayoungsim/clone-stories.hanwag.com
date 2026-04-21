@@ -90,7 +90,7 @@ const VisualSlide = ({ slides }: Props) => {
                             <div className="videoFrame">
                                 <video
                                     className={`video-${slide.id} w-full h-full object-cover`}
-                                    ref={(el) => (videoRefs.current[index] = el)}
+                                    ref={(el) => { videoRefs.current[index] = el; }}
                                     src={slide.src}
                                     poster={slide.poster}
                                     muted
