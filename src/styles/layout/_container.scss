@@ -1,0 +1,134 @@
+@use "../abstracts" as *;
+
+// ─────────────────────────────────────────────
+// Container — 중앙 정렬 래퍼
+// ─────────────────────────────────────────────
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @include respond(md) { padding-inline: 3rem; }
+  @include respond(xl) { padding-inline: 4rem; }
+}
+
+// 너비 변형
+.container--wide   { max-width: 1440px; }
+.container--narrow { max-width: 960px; }
+.container--fluid  { max-width: 100%; }
+
+
+
+.article-featured {
+   display: block;
+   width: 100%;
+   height: 100%;
+   position: relative;
+   &::before {
+     content: '';
+     position: absolute;
+     top:0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     z-index: 1;
+     background:linear-gradient(
+        to bottom, 
+        transparent 0%, 
+        rgba(25, 25, 25, 1) 100%
+      );
+   }
+   &__video-outer,
+   &__image-outer {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+   }
+   &__content {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      transform: translateX(-50%);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      color: color('bg');
+      z-index: 2;
+      &-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 1rem;
+      }
+
+      @include respond('lg') {
+        padding: 4rem;
+        grid-template-columns: repeat(8, 1fr);
+        max-width: 136rem;
+        margin: 0 auto;
+
+        &-inner {
+          grid-column: 1 / 6;
+        }
+      }
+   }
+   &__title {
+      font-size: $font-size-3xl;
+      line-height: 1;
+      &::after {
+        content: '';
+        display: block;
+        width: 4rem;
+        height: 3px;
+        background: color('danger');
+        margin-top: 1rem;
+        transition: transform .38s cubic-bezier(.165, .84, .44, 1);
+        transform-origin: left center;
+      }
+   }
+   &__excerpt {
+      font-size: $font-size-md;
+   }
+   &__read-more {
+      display: inline-flex;
+      align-items: center;
+      font-size: $font-size-sm;      
+      svg {
+        transition: transform 0.4s ease;
+      }
+      &:hover {
+        svg {
+          transform: translateX(0.5rem);
+        }
+      }
+   }
+
+   &:hover {
+
+      .imageFrame {
+        img {
+          transform: scale(1.05);
+        }
+      }
+
+      .article-featured__title {
+        &::after {
+          transform: scaleX(1.4); 
+        }
+      }
+ 
+   }
+}
+
+.subTopVisual {
+  @include viewport-height(70)
+}
+
+.sub-layout {
+  background-color: #191919;
+  min-height: 100vh
+}
